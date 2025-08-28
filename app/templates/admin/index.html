@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Người Dùng - UTY Messenger</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Thanh điều hướng -->
+        <nav class="admin-nav">
+            <div class="logo">UTY Messenger Admin</div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('admin.index') }}" class="{% if request.endpoint == 'admin.index' %}active{% endif %}">Tổng Quan</a></li>
+                <li><a href="{{ url_for('user.index_view') }}" class="{% if request.endpoint.startswith('user') %}active{% endif %}">Quản Lý Người Dùng</a></li>
+                <li><a href="{{ url_for('auth.logout') }}">Đăng Xuất</a></li>
+            </ul>
+        </nav>
+
+        <!-- Nội dung chính -->
+        <div class="admin-content">
+            {% if current_user.is_authenticated and current_user.is_admin %}
+                <!-- Flash messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Nội dung từ Flask-Admin -->
+                {% block body %}{% endblock %}
+            {% else %}
+                <div class="alert alert-danger">Bạn không có quyền truy cập trang này. Vui lòng đăng nhập với tài khoản admin.</div>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-primary">Đăng Nhập</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Bootstrap JS và Custom JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

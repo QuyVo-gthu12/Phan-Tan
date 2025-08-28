@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTY Messenger</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.1/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+    <script>
+        // Truyền biến từ server sang client
+        window.currentUsername = "{{ current_user.username }}";
+        window.currentUserId = {{ current_user.id }};
+        window.chatApp = null; // Biến toàn cục để gọi hàm trong chat.js
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>UTY Messenger</h2>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm người dùng...">
+            </div>
+            <div class="user-list">
+                {% for user in all_users %}
+                <div class="user-item" data-user-id="{{ user.id }}">
+                    <div class="avatar">{{ user.get_avatar_letter() }}</div>
+                    <div class="user-info">
+                        <div class="user-name">{{ user.username }}</div>
+                        <div class="user-status">
+                            {% if user.is_online %}
+                                <span class="status-dot online"></span> Online
+                            {% else %}
+                                <span class="status-dot offline"></span> Offline
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="sidebar-footer">
+                <a href="{{ url_for('auth.logout') }}" class="logout-btn">Đăng xuất</a>
+            </div>
+        </div>
+
+        <!-- Chat Panel -->
+        <div class="chat-panel">
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-icon">💬</div>
+                <h3>Chào mừng đến với UTY Messenger</h3>
+                <p>Hãy chọn một người từ danh sách để bắt đầu trò chuyện.</p>
+            </div>
+            <div class="chat-screen" id="chatScreen" style="display: none;">
+                <div class="chat-header">
+                    <div class="chat-header-left">
+                        <div class="chat-header-avatar" id="chatAvatar">U</div>
+                        <div class="chat-header-name" id="chatName">User</div>
+                    </div>
+                </div>
+                <div class="messages-area" id="messagesArea"></div>
+                <div class="message-composer">
+                    <textarea id="messageInput" class="message-input" placeholder="Nhập tin nhắn..."></textarea>
+                    <button class="send-button">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,149 @@
+/* ========== Auth Pages (Login & Register) ========== */
+.auth-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #1677ff, #6ba4ff);
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+    padding: 20px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 36px 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    animation: fadeInUp 0.5s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-card::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    right: -40%;
+    width: 200px;
+    height: 200px;
+    background: rgba(22, 119, 255, 0.08);
+    border-radius: 50%;
+    z-index: 0;
+}
+.auth-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-logo {
+    font-size: 52px;
+    margin-bottom: 12px;
+}
+
+.auth-header h2 {
+    margin: 0;
+    color: #1677ff;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.auth-header p {
+    color: #555;
+    font-size: 15px;
+    margin-top: 6px;
+}
+
+/* Form */
+.auth-form .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-form .form-control {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.25s;
+}
+
+.auth-form .form-control:focus {
+    border-color: #1677ff;
+    box-shadow: 0 0 8px rgba(22, 119, 255, 0.25);
+    outline: none;
+}
+
+/* Button */
+.btn-primary {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, #1677ff, #4098ff);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(22, 119, 255, 0.35);
+    background: linear-gradient(135deg, #0e5ad7, #1677ff);
+}
+
+/* Footer */
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+.auth-footer a {
+    color: #1677ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.auth-footer a:hover {
+    color: #0e5ad7;
+    text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+    .auth-header h2 {
+        font-size: 20px;
+    }
+    .auth-logo {
+        font-size: 42px;
+    }
+}
